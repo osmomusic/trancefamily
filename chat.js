@@ -165,7 +165,7 @@ function listenPresence(){
  const { db, F } = fb; if (unsubPres) unsubPres();
  unsubPres = F.onSnapshot(F.collection(db, 'presence'), s => {
   const now = Date.now(); onlineCount = s.docs.filter(d => { const a = d.data().at; return a && a.toMillis && now - a.toMillis() < 90000; }).length;
-  const el = document.querySelector('.chon'); if (el) el.innerHTML = `<i></i>${onlineCount} ${L('online')}`;
+  const el = document.querySelector('.chon'); if (el) el.innerHTML = `<i></i>${onlineCount}<span class="chonw"> ${L('online')}</span>`;
  }, () => {});
 }
 

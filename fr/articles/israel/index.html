@@ -1235,7 +1235,7 @@ addEventListener('popstate',()=>{if(PATHS)route()});
 const route=()=>{
  const h=curId();
  const a=arts.find(x=>x.id===h);
- let AI=h==='artists-israel';if(AI&&LANG!=='he'){AI=false;if(PATHS)history.replaceState(null,'',pathFor('artists',LANG))}const pg=a?'articles':AI?'artists':(pages.includes(h)?h:'top');document.body.classList.toggle('chatfs',pg==='chat');if(pg==='artists'&&window.showArtists)showArtists(AI);if(pg==='chat'){if(window.chatBoot)chatBoot();else if(!document.getElementById('chatjs')){const s=document.createElement('script');s.id='chatjs';s.src='chat.js?v=7';s.onload=()=>window.chatBoot&&chatBoot();document.head.appendChild(s)}}
+ let AI=h==='artists-israel';if(AI&&LANG!=='he'){AI=false;if(PATHS)history.replaceState(null,'',pathFor('artists',LANG))}const pg=a?'articles':AI?'artists':(pages.includes(h)?h:'top');document.body.classList.toggle('chatfs',pg==='chat');if(pg==='artists'&&window.showArtists)showArtists(AI);if(pg==='chat'){if(window.chatBoot)chatBoot();else if(!document.getElementById('chatjs')){const s=document.createElement('script');s.id='chatjs';s.src='chat.js?v=8';s.onload=()=>window.chatBoot&&chatBoot();document.head.appendChild(s)}}
  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+pg));
  {const nv=document.getElementById('nav'),on=nv.querySelector('a.on');if(on&&nv.scrollWidth>nv.clientWidth){const r=on.getBoundingClientRect(),q=nv.getBoundingClientRect();nv.scrollBy({left:(r.left+r.width/2)-(q.left+q.width/2),behavior:'instant'})}}
  if(a){
