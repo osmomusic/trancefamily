@@ -82,6 +82,7 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(9
 #nav a.on{color:var(--acc2)}
 #nav a.on svg{filter:drop-shadow(0 0 6px var(--gl))}
 #nav a.on::after{transform:scaleX(1)}
+@media(min-width:761px){#nav{gap:clamp(4px,.8vw,14px)}#nav a:not(.x){flex:0 1 auto;max-width:none;padding:0 clamp(8px,1.2vw,18px)}}
 .srch{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:#fff;display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
 .srch:hover{border-color:var(--acc);box-shadow:0 0 12px var(--gl)}
 .srch svg{width:20px;height:20px}
