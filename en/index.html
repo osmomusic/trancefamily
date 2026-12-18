@@ -796,7 +796,7 @@ const drawPolls=()=>{pb.innerHTML=polls.map(p=>{const v=votes[p.id];const c=p.ba
 pb.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;votes[b.dataset.p]=+b.dataset.i;try{localStorage.setItem('club-votes',JSON.stringify(votes))}catch(e){}drawPolls();window.toast&&toast(LANG==='en'?'Thanks! Your vote was counted ✓':'תודה! ההצבעה נקלטה ✓')});
 drawPolls();
 
-const D='18.12.2026 · מערכת קלאב';
+const D='18.12.2026 · מערכת Trance Family',D_EN='18.12.2026 · Trance Family Editorial';
 const arts=[
 {id:'a-uplifting',tg:'מדריך',t:'מה זה אפליפטינג טראנס?',
  l:'מלודיות ענקיות, ברייקדאונים ארוכים ובילד-אפ שמרים רחבה שלמה. ככה נולד הסגנון שהפך לפסקול של דור שלם, ולמה הוא עדיין חי ובועט גם ב-2026.',
@@ -882,8 +882,94 @@ const arts=[
 <p>באפליפטינג המלודיות נכתבות לרוב במינור, והמעבר למז'ור ברגע השיא יוצר את התחושה המרגשת והמתוקה-מרירה שמזוהה עם הסגנון. ההשפעה של המוזיקה הקלאסית ניכרת גם כאן: מהלכי אקורדים ארוכים, שימוש במיתרים ופסנתר, וקו מלודי ברור שאפשר לשיר.</p>
 <div class="fact"><b>טיפ למפיקים:</b> אם הברייקדאון שלכם קצר מ-16 תיבות, הדרופ כנראה לא יקבל את המשקל שמגיע לו. תנו למלודיה זמן לבנות געגוע לפני שהיא חוזרת.</div>`}
 ];
+const artsEN={
+'a-uplifting':{tg:'Guide',t:'What is uplifting trance?',
+ l:'Huge melodies, long breakdowns and build-ups that lift an entire dancefloor. How the style that soundtracked a generation was born, and why it is still alive and kicking in 2026.',
+ b:`<h2>From Frankfurt to all of Europe</h2>
+<p>Trance was born in the late 1980s and early 1990s in the club scene of Germany, mainly in Frankfurt and Berlin. The fall of the Berlin Wall in 1989 opened up new spaces for parties in the city, and the style spread quickly from there to the UK, Belgium and the Netherlands. The British were working on the sound too: as early as 1988 The KLF released a version called "What Time Is Love? (Pure Trance)".</p>
+<p>The harder branch of the era, German hard trance, introduced the template that almost every sub-genre later adopted: breakdown, build-up, then the anthem itself. In the mid-90s the scene's centre of gravity moved to the Netherlands. By the end of the decade uplifting already ruled the dancefloors, with fast tempos, signature rises, long breakdowns and big drops.</p>
+<h2>What makes a track "uplifting"</h2>
+<p>The heart of the style is emotion. Instead of building on a slowly evolving groove, as techno does, uplifting is built around one big melody and the moment it is released. Classical music and film scores influenced it heavily, and you can hear it: strings, piano, synthetic choirs and chord progressions that move between major and minor to create the contrast between sadness and joy.</p>
+<p>The genre's most recognisable sound is the supersaw, several sawtooth waves played together and slightly detuned from each other. It was the Roland JP-8000 synthesizer that made it popular. Today every software synth can produce it, and two chords are still enough to recognise a trance track.</p>
+<div class="fact"><b>By the numbers:</b> Trance usually runs between 125 and 150 BPM. In uplifting, the most common tempo is 138.</div>
+<h2>The names that defined the style</h2>
+<p>In the late 90s Paul Oakenfold, Sasha & Digweed and Paul van Dyk became the names most associated with uplifting. They were followed by the Dutch wave: Ferry Corsten, Tiësto and Armin van Buuren. In 2001 Armin launched the radio show A State of Trance, which celebrated 25 years this year and released its 23rd year-end mix with 120 tracks.</p>
+<h2>Careful, don't confuse it with Nitzhonot</h2>
+<p>In Israel the term "uplifting" is sometimes also used for Nitzhonot, a local form of Goa trance that grew here in the mid-to-late 90s. That is a different style with different roots. We tell the Israeli story in a separate article.</p>
+<h2>And what's happening today</h2>
+<p>After years in which the style went relatively underground, this week's chart shows it is alive and changing: Paul van Dyk is releasing new material with Key4050 and Ronski Speed, and alongside him there is a new generation, with artists like KI/KI connecting 90s trance with acid and techno.</p>`},
+'a-top10':{tg:'Top 10',t:"What's leading this week",
+ l:'Three veterans on one track at the top of the chart, five KI/KI tracks in the Top 10, and Armin van Buuren makes the list twice. Our mid-December Top 10 roundup.',
+ b:`<h2>No. 1: three veterans on one track</h2>
+<p>"Walk On The Sun" was released on 11 December on VANDIT and went straight to number one. Behind it are Paul van Dyk, active on the scene for more than three decades; the duo Key4050, who are John O'Callaghan and Bryan Kearney; and German producer Ronski Speed. It is a vocal track at 140 BPM in D major. Van Dyk brings the melody, Key4050 add tech-trance energy, and Ronski Speed adds the progressive side.</p>
+<p>Ronski Speed (Ronny Schneider), born in 1975 in Bautzen, Germany, has been DJing since 1997, and in the early 2000s he also released club hits under the name Sun Decade.</p>
+<h2>KI/KI takes half the chart</h2>
+<p>The big story of the week is KI/KI, a Dutch DJ and producer from Amsterdam who started out as a resident at the Spielraum club in 2018. On 11 December her new EP, This One Is For All The Ravers, came out on her own label slash, and four of its tracks entered the Top 10:</p>
+<ol>
+<li><b>This One Is For All The Ravers – No. 2</b>The fastest track on the chart, at 158 BPM.</li>
+<li><b>Acid Acid – No. 3</b>148 BPM, with her acid roots front and centre.</li>
+<li><b>If God's a DJ She's Tired – No. 5</b>148 BPM in A minor.</li>
+<li><b>Accidental In The Rave – No. 7</b>149 BPM.</li>
+</ol>
+<p>And at No. 6 is "What's a Girl to Do in '25", her take on the Fatima Yamaha classic, released in 2025 and still refusing to leave the chart. That makes five out of ten. Her sound, a blend of euphoric trance and acid techno, explains why it appeals to both trance and techno crowds.</p>
+<h2>Armin, twice</h2>
+<p>At No. 4 is "Everlasting" by Armin van Buuren and SACHA in a new W&W remix. At No. 10 is "The Prophet", an Armin solo single released on 27 November. Both came out on Armada Music. Coming up: Armin has announced a new album, AWAKE, out on 26 February, and the return of the Armin Only show after ten years. The premiere will be at Ahoy in Rotterdam, where the show was born.</p>
+<h2>The rest of the chart</h2>
+<p>At No. 8 is Space 92's remix of Oxia's "Domino", a mid-2000s techno classic that has now been given a trance version. At No. 9 is "Free Your Mind" by Asteroid and Mark Wilkes on Aly & Fila's FSOE label. It is the only track on the chart at 138 BPM, the classic uplifting tempo.</p>
+<div class="fact"><b>Trend:</b> In this Top 10 the tempo ranges from 138 to 158 BPM, and half the tracks are above 145. The new generation is pushing trance upwards.</div>`},
+'a-israel':{tg:'Israel',t:'Blue-and-white trance',
+ l:'Travellers back from Goa, the first trance hit to go platinum, and Israeli names topping the line-ups of the biggest festivals in the world. How Israel became a trance superpower.',
+ b:`<h2>It all started in Goa</h2>
+<p>In the early 90s, discharged soldiers on the big post-army trip discovered beach parties in Goa, India, where a new kind of music was being played: Goa trance. They came home with cassettes and ideas, and within a few years Israel had become one of the places with the most producers and listeners of the style. Even as Goa evolved into psytrance, Israel remained one of its most important centres.</p>
+<h2>Eyal Barkan and the golden age of Nitzhonot</h2>
+<p>In the mid-to-late 90s a local style grew here, Nitzhonot: Goa trance with victorious melodies and very high energy. The figure most associated with it is Eyal Barkan, born in Haifa (1970). His 1998 hit "Good Morning Israel" was the first trance track to go platinum in Israel.</p>
+<p>In 2000 Barkan and Yahel released "Voyage" on the label In Trance We Trust, a track still considered one of the great classics of Israeli trance. In 2003 Barkan was reported to be Israel's best-selling trance DJ, with more than 150,000 albums, and that same year his album V.I.P. came out on Tiësto's label Black Hole. He also worked with his brother Oren in the duo Reverse Psychology.</p>
+<h2>Infected Mushroom break out worldwide</h2>
+<p>In 1996 Erez Eisen and Amit Duvdevani founded Infected Mushroom. Both are from the Haifa area, and both have a background in classical music. Their debut album, The Gathering (1999), was one of the first albums to bring psytrance to a wide audience. IM the Supervisor (2004) became their best-selling album, and in 2007 they reached No. 9 in the DJ Mag Top 100 DJs, the highest ranking for psytrance artists that year.</p>
+<h2>The generation that conquered the festivals</h2>
+<p>Since the 2000s Israeli names have led the genre worldwide. Astrix and Ace Ventura have played EDC Las Vegas, North America's biggest festival. Vini Vici, the duo of Matan Kadosh and Aviram Saharai from Afula, founded in 2014, brought psytrance to the main stages, releasing among other things "Great Spirit" with Armin van Buuren and Hilight Tribe. Alongside them are Skazi, Captain Hook, Major7 and many more producers, whose biggest audiences today are in Brazil, Japan, Mexico and Serbia.</p>
+<div class="fact"><b>Bottom line:</b> Israel is a small country, but in trance music it is one of the biggest powers in the world, from the Nitzhonot of the 90s to today's main stages.</div>`},
+'a-classics':{tg:'Classics',t:'10 tracks that defined a genre',
+ l:'Most of them came out in just three years, between 1998 and 2000. These are the anthems that turned trance from a club sound into a global phenomenon.',
+ b:`<p>If there is one period you could call the golden age of trance, it is the late 90s. DJ Mag called 1999 "the great Dutch trance breakthrough", and not by chance: almost half of this list came out in that single year.</p>
+<ol>
+<li><b>Paul van Dyk – For An Angel</b>Originally released in 1994 on the album 45 RPM on MFS. In 1998 it came out in a new version, the E-Werk Remix, a tribute to the Berlin club where van Dyk was a resident, and reached No. 1 on the UK dance chart. It was produced with a Juno-60, Juno-106, JX-1 and a TR-808 drum machine, and Mixmag readers voted it the eighth greatest dance record of all time.</li>
+<li><b>System F – Out Of The Blue</b>Ferry Corsten's first single under the System F name. The track was finished in 1998, released in the Netherlands on 9 March 1999 and reached No. 14 on the UK chart.</li>
+<li><b>Gouryella – Gouryella</b>The collaboration between Corsten and Tiësto. "Gouryella" is the name of the project, the track and the anthem itself. Tiësto left the project at the end of 2001, and Corsten continues it alone to this day.</li>
+<li><b>Veracocha – Carte Blanche</b>Ferry Corsten again, this time with Vincent de Moor. It is the only track ever released under the Veracocha name, and that was enough to make it an anthem.</li>
+<li><b>Rank 1 – Airwave</b>The Dutch duo Benno de Goeij and Piet Bervoets released one of the most recognisable leads in the genre's history in 1999.</li>
+<li><b>Armin van Buuren – Communication</b>One of the first tracks that built Armin's name, long before A State of Trance and Armada.</li>
+<li><b>Delerium ft. Sarah McLachlan – Silence</b>A song that came from the world of ambient electronica; it was above all Tiësto's remix that turned it into one of the great vocal trance tracks.</li>
+<li><b>Chicane – Saltwater</b>Nick Bracegirdle (Chicane) built it on Clannad's "Theme from Harry's Game", with vocals by Clannad singer Moya Brennan. Balearic trance at its best.</li>
+<li><b>ATB – 9PM (Till I Come)</b>The track by German producer André Tanneberger, with its signature synth-guitar sound, reached No. 1 on the UK chart in 1999.</li>
+<li><b>Tiësto – Adagio For Strings</b>Tiësto's 2004 version of Samuel Barber's classical piece. The clearest proof of the link between trance and classical music.</li>
+</ol>
+<div class="fact"><b>Food for thought:</b> Three of the ten tracks are linked to one person, Ferry Corsten. That kind of influence by a single producer on an entire genre is very rare.</div>`},
+'a-bpm':{tg:'Technical',t:'140 BPM and why it works',
+ l:'Why 138 to 140? Why does a breakdown last almost a minute? And what happens to the body when the kick comes back? The maths and structure behind the moment the hands go up.',
+ b:`<h2>The tempo</h2>
+<p>Trance is always written in 4/4, with a kick on every beat (four-on-the-floor) and an open hi-hat on the offbeat. The usual tempo range is 125 to 150 BPM, and in uplifting the most common figure is 138. At 140 BPM each beat lasts about 0.43 seconds. That is fast enough to feel drive, and slow enough for the melody to "breathe".</p>
+<p>This week's Top 10 shows the boundaries are shifting. Here is the tempo of the ten tracks:</p>
+<div class="bars" id="bpmbars"></div>
+<h2>The structure: a story in three acts</h2>
+<p>A trance track is built in phrases of 16 or 32 beats, that is 4 or 8 bars. Almost every track follows a fixed template:</p>
+<ol>
+<li><b>Intro</b>Drums and bass only, one to two minutes. It is there for DJs, so they can blend the track into the previous one in the mix.</li>
+<li><b>Main section</b>Elements come in gradually: rolling bass, arpeggio, pads. A hint of the melody already appears here.</li>
+<li><b>Breakdown</b>The kick disappears and only the melody and atmosphere remain. 32 bars at 138 BPM is about 56 seconds, and in uplifting the breakdown is long and sometimes has no drums at all.</li>
+<li><b>Build-up</b>A rising snare roll, a filter opening up, white noise climbing. The tension is pushed to the edge.</li>
+<li><b>The drop</b>The kick returns and the melody plays in full, with supersaws and strings. This is the moment the whole track was built for.</li>
+<li><b>Outro</b>Drums only again, so the DJ can move on to the next track.</li>
+</ol>
+<h2>Why the body responds</h2>
+<p>The power of the drop comes from contrast. In the breakdown the low frequencies and most of the rhythmic detail drop out, and when they return all at once, the body feels the change like a wave. Hi-hat density matters too: a busier pattern feels more urgent, even when the tempo itself doesn't change.</p>
+<h2>The keys</h2>
+<p>In uplifting, melodies are usually written in minor, and the shift to major at the peak creates the moving, bittersweet feeling the style is known for. The influence of classical music shows here as well: long chord progressions, strings and piano, and a clear melodic line you can sing.</p>
+<div class="fact"><b>Tip for producers:</b> If your breakdown is shorter than 16 bars, the drop probably won't get the weight it deserves. Give the melody time to build longing before it returns.</div>`}
+};
+const AL=a=>LANG==='en'&&artsEN[a.id]?Object.assign({},a,artsEN[a.id]):a;
 const artsEl=document.getElementById('arts');
-artsEl.innerHTML=arts.map(a=>`<a class="ac" href="#${a.id}"><span class="tg">${a.tg}</span><h3>${a.t}</h3><p>${a.l}</p><span class="more">לכתבה המלאה ←</span></a>`).join('');
+const drawArts=()=>{artsEl.innerHTML=arts.map(AL).map(a=>`<a class="ac" href="#${a.id}"><span class="tg">${a.tg}</span><h3>${a.t}</h3><p>${a.l}</p><span class="more">${LANG==='en'?'Read the full article →':'לכתבה המלאה ←'}</span></a>`).join('')};drawArts();
 const rd=document.getElementById('reader'),mn=document.getElementById('main');
 {const hr=document.getElementById('hrel');hr.innerHTML=rel.map(([t,a,l,d,i,u])=>`<a class="hc" href="${BP+u}" target="_blank" rel="noopener"><img src="covers/c${i}.webp" alt="" loading="lazy"><span class="cap"><b>${esc(a)}</b><i>${esc(t)}</i></span></a>`).join('');
  const dots=document.getElementById('hdots');const pagesN=()=>Math.max(1,Math.ceil(hr.scrollWidth/hr.clientWidth-0.05));
@@ -891,8 +977,8 @@ const rd=document.getElementById('reader'),mn=document.getElementById('main');
  hr.addEventListener('scroll',()=>requestAnimationFrame(drawD));new ResizeObserver(drawD).observe(hr);
  const st=d=>hr.scrollBy({left:d*hr.clientWidth*0.8,behavior:'smooth'});
  document.getElementById('cNext').onclick=()=>st(-1);document.getElementById('cPrev').onclick=()=>st(1);
- const f=arts[1],o=[arts[0],arts[2],arts[3]];
- document.getElementById('hart').innerHTML=`<a class="fa" href="#${f.id}"><div class="tx"><h4>${f.t}</h4><p>${f.l}</p><span class="more" data-i18n="h_read">לקריאה מלאה ›</span></div><img src="covers/c0.webp" alt=""></a><div class="al">${o.map(x=>`<a href="#${x.id}"><span>${x.t}</span><small>${x.tg}</small></a>`).join('')}</div>`;
+ window.drawHart=()=>{const f=AL(arts[1]),o=[arts[0],arts[2],arts[3]].map(AL);
+ document.getElementById('hart').innerHTML=`<a class="fa" href="#${f.id}"><div class="tx"><h4>${f.t}</h4><p>${f.l}</p><span class="more">${LANG==='en'?'Read more ›':'לקריאה מלאה ›'}</span></div><img src="covers/c0.webp" alt=""></a><div class="al">${o.map(x=>`<a href="#${x.id}"><span>${x.t}</span><small>${x.tg}</small></a>`).join('')}</div>`};drawHart();
  document.getElementById('hpq').textContent=polls[0].q;
  const hs=[6,10,8,14,9,18,12,22,16,28,20,34,26,40,30,46,34,40,26,34,20,28,16,22,12,18,9,14,8,10,6];
  document.getElementById('wavef').innerHTML='<defs><linearGradient id="wfg" gradientUnits="userSpaceOnUse" x1="60" x2="260" y1="0" y2="0"><stop offset="0" stop-color="#f0ae45" stop-opacity="0"/><stop offset=".5" stop-color="#ffcf7a"/><stop offset="1" stop-color="#f0ae45" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="320" y1="30" y2="30" stroke="url(#wfg)" stroke-width="1"/>'+hs.map((v,k)=>`<rect x="${70+k*6}" y="${30-v/2}" width="2.4" height="${v}" rx="1.2" fill="url(#wfg)"/>`).join('');
@@ -908,8 +994,9 @@ const route=()=>{
  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+pg));
  {const nv=document.getElementById('nav'),on=nv.querySelector('a.on');if(on&&nv.scrollWidth>nv.clientWidth){const r=on.getBoundingClientRect(),q=nv.getBoundingClientRect();nv.scrollBy({left:(r.left+r.width/2)-(q.left+q.width/2),behavior:'instant'})}}
  if(a){
-  const i=arts.indexOf(a);
-  rd.innerHTML=`<div class="head"><div class="in"><button class="back" id="backBtn">→ חזרה לכתבות</button><div class="tg">${a.tg}</div><h1>${a.t}</h1><p class="lede">${a.l}</p><div class="by">${D}</div></div></div><div class="in body">${a.b}<div class="nxt">${[arts[(i+1)%arts.length],arts[(i+2)%arts.length]].map(o=>`<a href="#${o.id}"><small>${o.tg}</small>${o.t}</a>`).join('')}</div></div>`;
+  const i=arts.indexOf(a),E=LANG==='en',x=AL(a);
+  rd.innerHTML=`<div class="head"><div class="in"><button class="back" id="backBtn">${E?'← Back to articles':'→ חזרה לכתבות'}</button><div class="tg">${x.tg}</div><h1>${x.t}</h1><p class="lede">${x.l}</p><div class="by">${E?D_EN:D}</div></div></div><div class="in body">${x.b}<div class="nxt">${[arts[(i+1)%arts.length],arts[(i+2)%arts.length]].map(AL).map(o=>`<a href="#${o.id}"><small>${o.tg}</small>${o.t}</a>`).join('')}</div></div>`;
+  document.title=x.t+' · Trance Family Israel';
   mn.hidden=true;rd.hidden=false;
   document.getElementById('backBtn').onclick=()=>{location.hash='articles'};
   const bb=document.getElementById('bpmbars');
@@ -948,7 +1035,8 @@ p_top10:'Weekly Top 10',s_top10:'The standout trance tracks right now · Updated
 const setLang=l=>{LANG=l;root.lang=l;root.dir=l==='en'?'ltr':'rtl';store.set('club-lang',l);$('langCode').textContent=l.toUpperCase();
  document.querySelectorAll('[data-i18n]').forEach(el=>{if(el.dataset.he===undefined)el.dataset.he=el.textContent;el.textContent=l==='en'?(EN[el.dataset.i18n]??el.dataset.he):el.dataset.he});
  document.querySelectorAll('#langMenu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===l));
- $('cq').placeholder=l==='en'?'Search tracks, artists, articles…':'חיפוש טראקים, אמנים, כתבות…'};
+ $('cq').placeholder=l==='en'?'Search tracks, artists, articles…':'חיפוש טראקים, אמנים, כתבות…';
+ try{drawArts();drawHart();if(!rd.hidden)route()}catch(e){}};
 const lm=$('langMenu'),lb=$('langBtn');
 const closeL=()=>{lm.hidden=true;lb.setAttribute('aria-expanded','false')};
 lb.onclick=e=>{e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',String(!lm.hidden))};
@@ -987,7 +1075,7 @@ const cm=$('cmdk'),cq=$('cq'),cr=$('cres');let items=[],sel=0;
 const idx=()=>{const nl=[...document.querySelectorAll('#nav a')];const G=(he,en)=>LANG==='en'?en:he;
  return [
  ...nl.map(a=>({g:G('עמודים','Pages'),t:a.querySelector('span').textContent.trim(),s:'',u:a.getAttribute('href'),i:'#'})),
- ...arts.map(a=>({g:G('כתבות','Articles'),t:a.t,s:a.tg,u:'#'+a.id,i:'Aa'})),
+ ...arts.map(AL).map(a=>({g:G('כתבות','Articles'),t:a.t,s:a.tg,u:'#'+a.id,i:'Aa'})),
  ...top.map((x,i)=>({g:G('טופ 10','Top 10'),t:x[0],s:x[2],u:'#top10',i:String(i+1)})),
  ...rel.map(x=>({g:G('מוסיקה חדשה','New music'),t:x[0],s:x[1],u:BP+x[5],i:'♪',x:1})),
  ...cls.map(x=>({g:G('קלאסיקות','Classics'),t:x[0],s:x[1],u:'https://open.spotify.com/search/'+encodeURIComponent(x[1]+' '+x[0]),i:'▶',x:1})),
