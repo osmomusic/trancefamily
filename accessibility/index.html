@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-ui="dark">
+<html lang="en" dir="ltr" data-ui="dark">
 <head>
-<script>try{var m=localStorage.getItem("club-theme");if(m)document.documentElement.dataset.ui=m}catch(e){}(function(){var H=location.hostname;if(!/(github\.io|trancefamily\.net)$/.test(H))return;var R=/github\.io$/.test(H)?"/"+location.pathname.split("/")[1]+"/":"/";window.__P=1;window.__R=R;document.write('<base href="'+R+'">');var f=location.pathname.slice(R.length).split("/")[0];if(["en","es","fr","ru","ja","zh"].indexOf(f)>-1){document.documentElement.lang=f==="zh"?"zh-CN":f;document.documentElement.dir="ltr"}})()</script>
+<script>try{var m=localStorage.getItem("club-theme");if(m)document.documentElement.dataset.ui=m}catch(e){}(function(){var H=location.hostname;if(!/(github\.io|trancefamily\.net)$/.test(H))return;var R=/github\.io$/.test(H)?"/"+location.pathname.split("/")[1]+"/":"/";window.__P=1;window.__R=R;document.write('<base href="'+R+'">');var f=location.pathname.slice(R.length).split("/")[0];if(f==="he"){document.documentElement.lang="he";document.documentElement.dir="rtl"}else if(["es","fr","ru","ja","zh"].indexOf(f)>-1){document.documentElement.lang=f==="zh"?"zh-CN":f}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trance Family</title>
@@ -96,7 +96,7 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(9
   <nav id="nav" aria-label="ניווט ראשי" data-al-en="Main navigation"><a href="#top" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span class="lg" data-i18n="n_home">דף הבית</span><span class="st" data-i18n="ns_home">בית</span></a><a href="#top10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span data-i18n="n_top10">TOP 10</span></a><a href="#articles"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span data-i18n="n_art">כתבות</span></a><a href="#parties"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="1.6"/><path d="M8.5 5.5a5 5 0 0 0 0 7M15.5 5.5a5 5 0 0 1 0 7M6 3a8.5 8.5 0 0 0 0 12M18 3a8.5 8.5 0 0 1 0 12"/><path d="m12 11-4 10M12 11l4 10M9.2 17.5h5.6"/></svg><span data-i18n="n_par">מסיבות</span></a><a href="#releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h1M6 9v6M9 6v12M12 9v6M15 4v16M18 8v8M21 11v2"/></svg><span class="lg" data-i18n="n_rel">מוסיקה חדשה</span><span class="st" data-i18n="ns_rel">חדש</span></a><a href="#playlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-i18n="n_pl">פלייליסט</span></a><a href="#artists"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.2"/><circle cx="19" cy="9" r="2.2"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M1.5 18v-1a4 4 0 0 1 4-4M22.5 18v-1a4 4 0 0 0-4-4"/></svg><span data-i18n="n_ars">אמנים</span></a><a href="#classics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span data-i18n="n_cls">קלאסיקות</span></a></nav>
   <div class="ctl">
    <div class="lang"><button class="cbtn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="שפה / Language" data-al-en="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg><b id="langCode">HE</b></button>
-    <div class="menu" id="langMenu" role="menu" hidden><button role="menuitemradio" data-lang="he">עברית <small>HE</small></button><button role="menuitemradio" data-lang="en">English <small>EN</small></button><button role="menuitemradio" data-lang="es">Español <small>ES</small></button><button role="menuitemradio" data-lang="fr">Français <small>FR</small></button><button role="menuitemradio" data-lang="ru">Русский <small>RU</small></button><button role="menuitemradio" data-lang="ja">日本語 <small>JA</small></button><button role="menuitemradio" data-lang="zh">中文 <small>ZH</small></button></div></div>
+    <div class="menu" id="langMenu" role="menu" hidden><button role="menuitemradio" data-lang="en">English <small>EN</small></button><button role="menuitemradio" data-lang="he">עברית <small>HE</small></button><button role="menuitemradio" data-lang="es">Español <small>ES</small></button><button role="menuitemradio" data-lang="fr">Français <small>FR</small></button><button role="menuitemradio" data-lang="ru">Русский <small>RU</small></button><button role="menuitemradio" data-lang="ja">日本語 <small>JA</small></button><button role="menuitemradio" data-lang="zh">中文 <small>ZH</small></button></div></div>
    <button class="cbtn" id="themeBtn" aria-label="מצב תצוגה"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sunI" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <button class="srch" id="srchBtn" aria-label="חיפוש (Ctrl+K)" data-al-en="Search (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5.5-5.5"/></svg><kbd>⌘K</kbd></button>
   </div>
@@ -1133,11 +1133,11 @@ const links=[...document.querySelectorAll('#nav a')];
 let last=null;
 const PATHS=!!window.__P,ROOT=window.__R||'/';
 const idToPath=id=>!id||id==='top'?'':id==='artists-israel'?'artists/israel/':(id.startsWith('a-')?'articles/'+id.slice(2)+'/':id+'/');
-const curId=window.curId=()=>{if(!PATHS)return location.hash.slice(1);const s=location.pathname.slice(ROOT.length).replace(/index\.html$/,'').split('/').filter(Boolean);if(LANGS.includes(s[0])&&s[0]!=='he')s.shift();return s[0]==='articles'&&s[1]?'a-'+s[1]:s[0]==='artists'&&s[1]==='israel'?'artists-israel':(s[0]||'')};
-window.pathFor=(id,lang)=>ROOT+(lang&&lang!=='he'?lang+'/':'')+idToPath(id);
+const curId=window.curId=()=>{if(!PATHS)return location.hash.slice(1);const s=location.pathname.slice(ROOT.length).replace(/index\.html$/,'').split('/').filter(Boolean);if(LANGS.includes(s[0]))s.shift();return s[0]==='articles'&&s[1]?'a-'+s[1]:s[0]==='artists'&&s[1]==='israel'?'artists-israel':(s[0]||'')};
+window.pathFor=(id,lang)=>ROOT+(lang&&lang!=='en'?lang+'/':'')+idToPath(id);
 const goTo=window.goTo=id=>{if(!PATHS){location.hash=id;return}const u=pathFor(id,LANG);if(u!==location.pathname)history.pushState(null,'',u);route()};
 if(PATHS){const lh=location.hash.slice(1);if(lh&&(lh==='top'||lh==='artists-israel'||pages.includes(lh)||arts.some(x=>x.id===lh)))history.replaceState(null,'',pathFor(lh,curPathLang()))}
-function curPathLang(){const f=location.pathname.slice(ROOT.length).split('/')[0];return LANGS.includes(f)?f:'he'}
+function curPathLang(){const f=location.pathname.slice(ROOT.length).split('/')[0];return LANGS.includes(f)?f:'en'}
 document.addEventListener('click',e=>{if(!PATHS||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id!=='top'&&id!=='artists-israel'&&!pages.includes(id)&&!arts.some(x=>x.id===id))return;e.preventDefault();goTo(id)});
 addEventListener('popstate',()=>{if(PATHS)route()});
 const route=()=>{
@@ -1195,12 +1195,12 @@ const setLang=l=>{if(!LANGS.includes(l))l='he';LANG=l;root.lang=LOC[l];root.dir=
 const lm=$('langMenu'),lb=$('langBtn');
 const closeL=()=>{lm.hidden=true;lb.setAttribute('aria-expanded','false')};
 lb.onclick=e=>{e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',String(!lm.hidden))};
-const PATHS=!!window.__P,ROOT=window.__R||'/',pathLang=()=>{const f=location.pathname.slice(ROOT.length).split('/')[0];return LANGS.includes(f)?f:'he'};
+const PATHS=!!window.__P,ROOT=window.__R||'/',pathLang=()=>{const f=location.pathname.slice(ROOT.length).split('/')[0];return LANGS.includes(f)?f:'en'};
 const syncPath=l=>{if(!PATHS)return;const np=pathFor(curId(),l);if(np!==location.pathname)history.pushState(null,'',np+location.search)};
 lm.onclick=e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang);syncPath(b.dataset.lang);closeL();toast({he:'השפה: עברית',en:'Language: English',es:'Idioma: Español',fr:'Langue : Français',ru:'Язык: Русский',ja:'言語: 日本語',zh:'语言：中文'}[b.dataset.lang])}};
 window.addEventListener('popstate',()=>{if(PATHS){const l=pathLang();if(l!==LANG)setLang(l)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.lang'))closeL()});
-setLang(PATHS?pathLang():(store.get('club-lang')||'he'));
+setLang(PATHS?pathLang():(store.get('club-lang')||'en'));
 /* spotlight + tilt */
 const FX='.tile,.row,.rc,.ac,.at,.ev,.poll,.fa,.pc,.plb';
 const armFx=()=>document.querySelectorAll(FX).forEach(el=>{if(el.classList.contains('fx'))return;el.classList.add('fx');const g=document.createElement('span');g.className='gw';el.prepend(g)});
