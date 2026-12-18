@@ -74,6 +74,7 @@ body.chatfs .chh{margin-bottom:10px;flex:none}
 body.chatfs .chwrap{flex:1;min-height:0}
 body.chatfs .chrooms,body.chatfs .chsend{flex:none}
 body.chatfs .chlog{flex:1;height:auto!important;min-height:120px}
+body.chatfs .chrooms{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 body.chatfs .chauth{margin:auto;width:100%}
 .chback{display:none;flex:none;width:38px;height:38px;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:22px;line-height:1}
 @media(max-width:760px){
@@ -92,6 +93,9 @@ body.chatfs .chauth{margin:auto;width:100%}
  body.chatfs .chlog{padding:10px;border-radius:14px}
  body.chatfs .chsend input{font-size:16px;min-height:44px}
  body.chatfs .chwrap{gap:8px}
+ body.chatfs .chonw,body.chatfs .chwrap .chrules{display:none}
+ body.chatfs .chh h2{font-size:17px}
+ body.chatfs .chme b{max-width:110px}
 }
 </style>
 </head>
@@ -1231,7 +1235,7 @@ addEventListener('popstate',()=>{if(PATHS)route()});
 const route=()=>{
  const h=curId();
  const a=arts.find(x=>x.id===h);
- let AI=h==='artists-israel';if(AI&&LANG!=='he'){AI=false;if(PATHS)history.replaceState(null,'',pathFor('artists',LANG))}const pg=a?'articles':AI?'artists':(pages.includes(h)?h:'top');document.body.classList.toggle('chatfs',pg==='chat');if(pg==='artists'&&window.showArtists)showArtists(AI);if(pg==='chat'){if(window.chatBoot)chatBoot();else if(!document.getElementById('chatjs')){const s=document.createElement('script');s.id='chatjs';s.src='chat.js?v=6';s.onload=()=>window.chatBoot&&chatBoot();document.head.appendChild(s)}}
+ let AI=h==='artists-israel';if(AI&&LANG!=='he'){AI=false;if(PATHS)history.replaceState(null,'',pathFor('artists',LANG))}const pg=a?'articles':AI?'artists':(pages.includes(h)?h:'top');document.body.classList.toggle('chatfs',pg==='chat');if(pg==='artists'&&window.showArtists)showArtists(AI);if(pg==='chat'){if(window.chatBoot)chatBoot();else if(!document.getElementById('chatjs')){const s=document.createElement('script');s.id='chatjs';s.src='chat.js?v=7';s.onload=()=>window.chatBoot&&chatBoot();document.head.appendChild(s)}}
  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+pg));
  {const nv=document.getElementById('nav'),on=nv.querySelector('a.on');if(on&&nv.scrollWidth>nv.clientWidth){const r=on.getBoundingClientRect(),q=nv.getBoundingClientRect();nv.scrollBy({left:(r.left+r.width/2)-(q.left+q.width/2),behavior:'instant'})}}
  if(a){

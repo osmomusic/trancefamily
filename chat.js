@@ -64,7 +64,7 @@ let fb = null, user = null, profile = null, isAdmin = false, room = '', unsubMsg
 const LS = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const box = () => $('chatApp');
 
-function shell(inner){ return `<div class="chh"><div><a class="chback" href="#top" aria-label="${L('back')}">${window.LANG === 'he' ? '›' : '‹'}</a><h2>${L('title')}</h2><p class="sub">${L('sub')}</p></div>${user && profile ? `<div class="chme"><span class="chon"><i></i>${onlineCount} ${L('online')}</span><b dir="auto">${esc(profile.nick)}</b>${isAdmin?`<em>${L('admin')}</em>`:''}<button type="button" class="btn o" data-act="leave">${L('leave')}</button></div>`:''}</div>${inner}`; }
+function shell(inner){ return `<div class="chh"><div><a class="chback" href="#top" aria-label="${L('back')}">${window.LANG === 'he' ? '›' : '‹'}</a><h2>${L('title')}</h2><p class="sub">${L('sub')}</p></div>${user && profile ? `<div class="chme"><span class="chon"><i></i>${onlineCount}<span class="chonw"> ${L('online')}</span></span><b dir="auto">${esc(profile.nick)}</b>${isAdmin?`<em>${L('admin')}</em>`:''}<button type="button" class="btn o" data-act="leave">${L('leave')}</button></div>`:''}</div>${inner}`; }
 function rulesBox(){ return `<details class="chrules"><summary>${L('rules')}</summary><ul><li>${L('r1')}</li><li>${L('r2')}</li><li>${L('r3')}</li><li>${L('r4')}</li><li>${L('r5')}</li></ul></details>`; }
 
 function renderAuth(msg){
