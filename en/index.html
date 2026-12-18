@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl" data-ui="dark">
 <head>
-<script>try{var m=localStorage.getItem("club-theme");if(m)document.documentElement.dataset.ui=m}catch(e){}if(/\/en\/?(index\.html)?$/.test(location.pathname)){document.documentElement.lang="en";document.documentElement.dir="ltr"}</script>
+<script>try{var m=localStorage.getItem("club-theme");if(m)document.documentElement.dataset.ui=m}catch(e){}(function(){var H=location.hostname;if(!/(github\.io|trancefamily\.net)$/.test(H))return;var R=/github\.io$/.test(H)?"/"+location.pathname.split("/")[1]+"/":"/";window.__P=1;window.__R=R;document.write('<base href="'+R+'">');if(location.pathname.slice(R.length).split("/")[0]==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trance Family</title>
@@ -985,8 +985,17 @@ const pages=['top10','releases','articles','parties','artists','classics','playl
 const home=[document.getElementById('top'),document.getElementById('tiles'),document.getElementById('homeext')];
 const links=[...document.querySelectorAll('#nav a')];
 let last=null;
+const PATHS=!!window.__P,ROOT=window.__R||'/';
+const idToPath=id=>!id||id==='top'?'':(id.startsWith('a-')?'articles/'+id.slice(2)+'/':id+'/');
+const curId=window.curId=()=>{if(!PATHS)return location.hash.slice(1);const s=location.pathname.slice(ROOT.length).replace(/index\.html$/,'').split('/').filter(Boolean);if(s[0]==='en')s.shift();return s[0]==='articles'&&s[1]?'a-'+s[1]:(s[0]||'')};
+window.pathFor=(id,lang)=>ROOT+(lang==='en'?'en/':'')+idToPath(id);
+const goTo=window.goTo=id=>{if(!PATHS){location.hash=id;return}const u=pathFor(id,LANG);if(u!==location.pathname)history.pushState(null,'',u);route()};
+if(PATHS){const lh=location.hash.slice(1);if(lh&&(lh==='top'||pages.includes(lh)||arts.some(x=>x.id===lh)))history.replaceState(null,'',pathFor(lh,curPathLang()))}
+function curPathLang(){return location.pathname.slice(ROOT.length).split('/')[0]==='en'?'en':'he'}
+document.addEventListener('click',e=>{if(!PATHS||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id!=='top'&&!pages.includes(id)&&!arts.some(x=>x.id===id))return;e.preventDefault();goTo(id)});
+addEventListener('popstate',()=>{if(PATHS)route()});
 const route=()=>{
- const h=location.hash.slice(1);
+ const h=curId();
  const a=arts.find(x=>x.id===h);
  const pg=a?'articles':(pages.includes(h)?h:'top');
  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+pg));
@@ -996,17 +1005,18 @@ const route=()=>{
   rd.innerHTML=`<div class="head"><div class="in"><button class="back" id="backBtn">${E?'← Back to articles':'→ חזרה לכתבות'}</button><div class="tg">${x.tg}</div><h1>${x.t}</h1><p class="lede">${x.l}</p><div class="by">${E?D_EN:D}</div></div></div><div class="in body">${x.b}<div class="nxt">${[arts[(i+1)%arts.length],arts[(i+2)%arts.length]].map(AL).map(o=>`<a href="#${o.id}"><small>${o.tg}</small>${o.t}</a>`).join('')}</div></div>`;
   document.title=x.t+' · Trance Family';
   mn.hidden=true;rd.hidden=false;
-  document.getElementById('backBtn').onclick=()=>{location.hash='articles'};
+  document.getElementById('backBtn').onclick=()=>goTo('articles');
   const bb=document.getElementById('bpmbars');
   if(bb)bb.innerHTML=top.map(([t,,,,b])=>`<div class="br"><span>${esc(t)}</span><i style="width:${Math.round((b-120)/40*100)}%"></i><b>${b}</b></div>`).join('');
  }else{
   rd.hidden=true;mn.hidden=false;
   home.forEach(el=>el.hidden=pg!=='top');
   pages.forEach(id=>{document.getElementById(id).hidden=id!==pg});
-  document.title=pg==='top'?'Trance Family':(links.find(l=>l.getAttribute('href')==='#'+pg)?.querySelector('span')?.textContent||document.getElementById(pg).querySelector('h2').textContent)+' · Trance Family';
+  window.setPgTitle=()=>{document.title=pg==='top'?'Trance Family':(links.find(l=>l.getAttribute('href')==='#'+pg)?.querySelector('span')?.textContent||document.getElementById(pg).querySelector('h2').textContent)+' · Trance Family'};setPgTitle();
  }
  const tp=()=>window.scrollTo({top:0,behavior:'instant'});tp();requestAnimationFrame(tp);setTimeout(tp,60);
  last=h;
+ dispatchEvent(new Event('tfroute'));
 };
 
 {const sel='.tile,.hx .hxhead,.hc,.evm,.fa,.al a,.plb,.pc,.row,.rc,.ac,.at,.cl,.ev,.poll,.igrp .ih,.stg,.tr';
@@ -1036,16 +1046,16 @@ const setLang=l=>{LANG=l;root.lang=l;root.dir=l==='en'?'ltr':'rtl';store.set('cl
  $('cq').placeholder=l==='en'?'Search tracks, artists, articles…':'חיפוש טראקים, אמנים, כתבות…';
  document.querySelectorAll('[data-al-en]').forEach(el=>{if(el.dataset.alHe===undefined)el.dataset.alHe=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='en'?el.dataset.alEn:el.dataset.alHe)});
  setTheme(root.dataset.ui);(window.__rr||[]).forEach(f=>{try{f()}catch(e){}});
- try{drawArts();drawHart();if(!rd.hidden)route()}catch(e){}};
+ try{drawArts();drawHart();if(!rd.hidden)route();else window.setPgTitle&&setPgTitle()}catch(e){}};
 const lm=$('langMenu'),lb=$('langBtn');
 const closeL=()=>{lm.hidden=true;lb.setAttribute('aria-expanded','false')};
 lb.onclick=e=>{e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',String(!lm.hidden))};
-const EN_RE=/\/en\/?(index\.html)?$/,PATHS=/(github\.io|trancefamily\.net)$/.test(location.hostname);
-const syncPath=l=>{if(!PATHS)return;const base=location.pathname.replace(EN_RE,'/').replace(/index\.html$/,'').replace(/\/+$/,'/');const np=l==='en'?base+'en/':base;if(np!==location.pathname)history.pushState(null,'',np+location.search+location.hash)};
+const PATHS=!!window.__P,ROOT=window.__R||'/',isEN=()=>location.pathname.slice(ROOT.length).split('/')[0]==='en';
+const syncPath=l=>{if(!PATHS)return;const np=pathFor(curId(),l);if(np!==location.pathname)history.pushState(null,'',np+location.search)};
 lm.onclick=e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang);syncPath(b.dataset.lang);closeL();toast(b.dataset.lang==='en'?'Language: English':'השפה: עברית')}};
-window.addEventListener('popstate',()=>{if(PATHS){const l=EN_RE.test(location.pathname)?'en':'he';if(l!==LANG)setLang(l)}});
+window.addEventListener('popstate',()=>{if(PATHS){const l=isEN()?'en':'he';if(l!==LANG)setLang(l)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.lang'))closeL()});
-setLang(PATHS?(EN_RE.test(location.pathname)?'en':'he'):(store.get('club-lang')||'he'));
+setLang(PATHS?(isEN()?'en':'he'):(store.get('club-lang')||'he'));
 /* spotlight + tilt */
 const FX='.tile,.row,.rc,.ac,.at,.ev,.poll,.fa,.pc,.plb';
 const armFx=()=>document.querySelectorAll(FX).forEach(el=>{if(el.classList.contains('fx'))return;el.classList.add('fx');const g=document.createElement('span');g.className='gw';el.prepend(g)});
@@ -1089,7 +1099,7 @@ const drawC=()=>{const q=norm(cq.value.trim());const all=idx();
  if(!items.length){cr.innerHTML=`<div class="cnone">${LANG==='en'?'No results':'לא נמצאו תוצאות'}</div>`;return}
  let g='',out='';items.slice(0,40).forEach((o,k)=>{if(o.g!==g){g=o.g;out+=`<h5>${esc(g)}</h5>`}out+=`<button class="ci${k===sel?' sel':''}" data-k="${k}"><span class="ico">${esc(o.i)}</span><span class="tt">${esc(o.t)}</span><small>${esc(o.s)}</small></button>`});cr.innerHTML=out;
  cr.querySelector('.ci.sel')?.scrollIntoView({block:'nearest'})};
-const go=o=>{if(!o)return;closeC();if(o.x)window.open(o.u,'_blank','noopener');else location.hash=o.u.slice(1)};
+const go=o=>{if(!o)return;closeC();if(o.x)window.open(o.u,'_blank','noopener');else goTo(o.u.slice(1))};
 const openC=()=>{cm.hidden=false;cq.value='';sel=0;drawC();setTimeout(()=>cq.focus(),20)};
 const closeC=()=>{cm.hidden=true};
 $('srchBtn').onclick=openC;
@@ -1108,8 +1118,8 @@ document.addEventListener('keydown',e=>{
 {const nv=document.getElementById('nav'),home=document.querySelector('.hbar .sep'),mq=matchMedia('(max-width:760px)');
  const place=()=>{if(mq.matches){if(nv.parentElement!==document.body){document.body.appendChild(nv);nv.classList.add('bottom')}}else if(nv.classList.contains('bottom')){home.after(nv);nv.classList.remove('bottom')}
   const on=nv.querySelector('a.on');if(on&&mq.matches)on.scrollIntoView({inline:'center',block:'nearest'})};
- place();mq.addEventListener('change',place);addEventListener('hashchange',()=>setTimeout(place,30));}
-addEventListener('hashchange',route);
+ place();mq.addEventListener('change',place);addEventListener('tfroute',()=>setTimeout(place,30));}
+addEventListener('hashchange',()=>{if(!PATHS)route();else if(location.hash.length>1)goTo(location.hash.slice(1))});
 route();
 
 }
