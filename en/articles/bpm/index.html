@@ -708,7 +708,7 @@ const tiles=[
  ['cal','מסיבות','אירועי טראנס בישראל ובעולם','#parties',1],
  ['disc','מוסיקה חדשה','השחרורים החמים בסצינת הטראנס','#releases',1],
  ['spot','פלייליסט','הפלייליסט הרשמי של Trance Family ב-Spotify','#playlist',0],
- ['star','אמנים ישראלים','טראנס קלאבי ישראלי – העבר וההווה','#artists',0],
+ ['star','אמנים ישראלים','טראנס קלאבי ישראלי – העבר וההווה','#artists-israel',0],
  ['inf','קלאסיקות','הטראקים הגדולים של הסצנה','#classics',0],
  ['bars','סקרים','הצביעו והשפיעו על הסצנה','#polls',0]
 ];
@@ -774,8 +774,7 @@ const show=isIl=>{tw.setAttribute('aria-selected',!isIl);ti.setAttribute('aria-s
  const at=([n,s],il)=>`<div class="at"><div class="av" style="background:${grad(n)}">${esc(ini(n))}</div><div><h3 dir="ltr" style="text-align:var(--ta)">${esc(n)}</h3><p dir="auto" style="text-align:var(--ta)">${esc(TR(s))}</p>${il?lk(n):''}</div></div>`;
  ag.className=isIl?'':'grid';
  ag.innerHTML=isIl?il.map(c=>`<div class="igrp"><h3 class="ih">${TR(c.g)}<span>${c.a.length}</span></h3>${c.n?`<p class="inote">${TR(c.n)}</p>`:''}<div class="grid">${c.a.map(x=>at(x,1)).join('')}</div></div>`).join(''):world.map(x=>at(x,1)).join('')};
-tw.onclick=()=>show(false);ti.onclick=()=>show(true);show(false);window.__rr.push(()=>show(ti.getAttribute('aria-selected')==='true'));
-document.querySelector('[data-il]').addEventListener('click',()=>show(true));
+window.showArtists=show;tw.onclick=()=>window.goTo?goTo('artists'):show(false);ti.onclick=()=>window.goTo?goTo('artists-israel'):show(true);show(false);window.__rr.push(()=>show(ti.getAttribute('aria-selected')==='true'));
 
 const cls=[['For An Angel','Paul van Dyk',1994],['Out Of The Blue','System F',1999],['Gouryella','Gouryella',1999],['Airwave','Rank 1',1999],['Silence','Delerium ft. Sarah McLachlan',1999],['Communication','Armin van Buuren',1999],['Adagio For Strings','Tiësto',2004],['Saltwater','Chicane',1999],['9PM (Till I Come)','ATB',1998],['Carte Blanche','Veracocha',1999]];
 const CLS=[0,1,2,4,5,null,8,6,7,3];
@@ -1006,18 +1005,18 @@ const home=[document.getElementById('top'),document.getElementById('tiles'),docu
 const links=[...document.querySelectorAll('#nav a')];
 let last=null;
 const PATHS=!!window.__P,ROOT=window.__R||'/';
-const idToPath=id=>!id||id==='top'?'':(id.startsWith('a-')?'articles/'+id.slice(2)+'/':id+'/');
-const curId=window.curId=()=>{if(!PATHS)return location.hash.slice(1);const s=location.pathname.slice(ROOT.length).replace(/index\.html$/,'').split('/').filter(Boolean);if(s[0]==='en')s.shift();return s[0]==='articles'&&s[1]?'a-'+s[1]:(s[0]||'')};
+const idToPath=id=>!id||id==='top'?'':id==='artists-israel'?'artists/israel/':(id.startsWith('a-')?'articles/'+id.slice(2)+'/':id+'/');
+const curId=window.curId=()=>{if(!PATHS)return location.hash.slice(1);const s=location.pathname.slice(ROOT.length).replace(/index\.html$/,'').split('/').filter(Boolean);if(s[0]==='en')s.shift();return s[0]==='articles'&&s[1]?'a-'+s[1]:s[0]==='artists'&&s[1]==='israel'?'artists-israel':(s[0]||'')};
 window.pathFor=(id,lang)=>ROOT+(lang==='en'?'en/':'')+idToPath(id);
 const goTo=window.goTo=id=>{if(!PATHS){location.hash=id;return}const u=pathFor(id,LANG);if(u!==location.pathname)history.pushState(null,'',u);route()};
-if(PATHS){const lh=location.hash.slice(1);if(lh&&(lh==='top'||pages.includes(lh)||arts.some(x=>x.id===lh)))history.replaceState(null,'',pathFor(lh,curPathLang()))}
+if(PATHS){const lh=location.hash.slice(1);if(lh&&(lh==='top'||lh==='artists-israel'||pages.includes(lh)||arts.some(x=>x.id===lh)))history.replaceState(null,'',pathFor(lh,curPathLang()))}
 function curPathLang(){return location.pathname.slice(ROOT.length).split('/')[0]==='en'?'en':'he'}
-document.addEventListener('click',e=>{if(!PATHS||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id!=='top'&&!pages.includes(id)&&!arts.some(x=>x.id===id))return;e.preventDefault();goTo(id)});
+document.addEventListener('click',e=>{if(!PATHS||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id!=='top'&&id!=='artists-israel'&&!pages.includes(id)&&!arts.some(x=>x.id===id))return;e.preventDefault();goTo(id)});
 addEventListener('popstate',()=>{if(PATHS)route()});
 const route=()=>{
  const h=curId();
  const a=arts.find(x=>x.id===h);
- const pg=a?'articles':(pages.includes(h)?h:'top');
+ const AI=h==='artists-israel';const pg=a?'articles':AI?'artists':(pages.includes(h)?h:'top');if(pg==='artists'&&window.showArtists)showArtists(AI);
  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+pg));
  {const nv=document.getElementById('nav'),on=nv.querySelector('a.on');if(on&&nv.scrollWidth>nv.clientWidth){const r=on.getBoundingClientRect(),q=nv.getBoundingClientRect();nv.scrollBy({left:(r.left+r.width/2)-(q.left+q.width/2),behavior:'instant'})}}
  if(a){
@@ -1032,7 +1031,7 @@ const route=()=>{
   rd.hidden=true;mn.hidden=false;
   home.forEach(el=>el.hidden=pg!=='top');
   pages.forEach(id=>{document.getElementById(id).hidden=id!==pg});
-  window.setPgTitle=()=>{document.title=pg==='top'?'Trance Family':(links.find(l=>l.getAttribute('href')==='#'+pg)?.querySelector('span')?.textContent||document.getElementById(pg).querySelector('h2').textContent)+' · Trance Family'};setPgTitle();
+  window.setPgTitle=()=>{document.title=pg==='top'?'Trance Family':AI?document.getElementById('tIl').textContent.trim()+' · Trance Family':(links.find(l=>l.getAttribute('href')==='#'+pg)?.querySelector('span')?.textContent||document.getElementById(pg).querySelector('h2').textContent)+' · Trance Family'};setPgTitle();
  }
  const tp=()=>window.scrollTo({top:0,behavior:'instant'});tp();requestAnimationFrame(tp);setTimeout(tp,60);
  last=h;
