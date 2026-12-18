@@ -1030,7 +1030,7 @@ const setLang=l=>{LANG=l;root.lang=l;root.dir=l==='en'?'ltr':'rtl';store.set('cl
 const lm=$('langMenu'),lb=$('langBtn');
 const closeL=()=>{lm.hidden=true;lb.setAttribute('aria-expanded','false')};
 lb.onclick=e=>{e.stopPropagation();lm.hidden=!lm.hidden;lb.setAttribute('aria-expanded',String(!lm.hidden))};
-const EN_RE=/\/en\/?(index\.html)?$/,PATHS=/github\.io$/.test(location.hostname);
+const EN_RE=/\/en\/?(index\.html)?$/,PATHS=/(github\.io|trancefamily\.net)$/.test(location.hostname);
 const syncPath=l=>{if(!PATHS)return;const base=location.pathname.replace(EN_RE,'/').replace(/index\.html$/,'').replace(/\/+$/,'/');const np=l==='en'?base+'en/':base;if(np!==location.pathname)history.pushState(null,'',np+location.search+location.hash)};
 lm.onclick=e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang);syncPath(b.dataset.lang);closeL();toast(b.dataset.lang==='en'?'Language: English':'השפה: עברית')}};
 window.addEventListener('popstate',()=>{if(PATHS){const l=EN_RE.test(location.pathname)?'en':'he';if(l!==LANG)setLang(l)}});
