@@ -64,7 +64,7 @@ let fb = null, user = null, profile = null, isAdmin = false, room = '', unsubMsg
 const LS = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const box = () => $('chatApp');
 
-function shell(inner){ return `<div class="chh"><div><h2>${L('title')}</h2><p class="sub">${L('sub')}</p></div>${user && profile ? `<div class="chme"><span class="chon"><i></i>${onlineCount} ${L('online')}</span><b dir="auto">${esc(profile.nick)}</b>${isAdmin?`<em>${L('admin')}</em>`:''}<button type="button" class="btn o" data-act="leave">${L('leave')}</button></div>`:''}</div>${inner}`; }
+function shell(inner){ return `<div class="chh"><div><a class="chback" href="#top" aria-label="${L('back')}">${window.LANG === 'he' ? '›' : '‹'}</a><h2>${L('title')}</h2><p class="sub">${L('sub')}</p></div>${user && profile ? `<div class="chme"><span class="chon"><i></i>${onlineCount} ${L('online')}</span><b dir="auto">${esc(profile.nick)}</b>${isAdmin?`<em>${L('admin')}</em>`:''}<button type="button" class="btn o" data-act="leave">${L('leave')}</button></div>`:''}</div>${inner}`; }
 function rulesBox(){ return `<details class="chrules"><summary>${L('rules')}</summary><ul><li>${L('r1')}</li><li>${L('r2')}</li><li>${L('r3')}</li><li>${L('r4')}</li><li>${L('r5')}</li></ul></details>`; }
 
 function renderAuth(msg){
@@ -205,6 +205,8 @@ async function boot(){
  addEventListener('beforeunload', () => { if (user && profile) F.deleteDoc(F.doc(db, 'presence', user.uid)).catch(()=>{}); });
  A.onAuthStateChanged(auth, onUser);
 }
+const setVH = () => { const d = document.documentElement, vv = window.visualViewport; d.style.setProperty('--vh', Math.round(vv ? vv.height : innerHeight) + 'px'); const h = document.querySelector('header'); if (h && h.offsetHeight) d.style.setProperty('--hh', h.offsetHeight + 'px'); if (document.body.classList.contains('chatfs') && innerWidth <= 760) window.scrollTo(0, 0); };
+setVH(); addEventListener('resize', setVH); if (window.visualViewport) { visualViewport.addEventListener('resize', setVH); visualViewport.addEventListener('scroll', setVH); }
 window.chatBoot = boot;
 window.chatRedraw = () => { const el = box(); if (!el || !el.dataset.boot) return; if (!FB_CONFIG) { el.innerHTML = shell(`<div class="chauth"><p class="chinfo">${L('soon')}</p></div>${rulesBox()}`); return; } if (!fb) return; if (profile) { const was = room; fixRoom(); if (room !== was) { heartbeat(); listenRoom(); } return renderRoom(); } renderAuth(); };
 })();
