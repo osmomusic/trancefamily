@@ -4,8 +4,8 @@
 <script>try{var m=localStorage.getItem("club-theme");if(m)document.documentElement.dataset.ui=m}catch(e){}if(/\/en\/?(index\.html)?$/.test(location.pathname)){document.documentElement.lang="en";document.documentElement.dir="ltr"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trance Family Israel</title>
-<meta name="claude:search" content="Trance Family Israel – בית האפליפטינג טראנס בעברית: טופ 10 השבועי, שחרורים חדשים, אמנים מהעולם ומישראל, קלאסיקות, כתבות, מסיבות וסקרים. עיצוב כהה בגווני כחול לילה עם זריחה מעל העננים. Hebrew uplifting trance portal and weekly chart.">
+<title>Trance Family</title>
+<meta name="claude:search" content="Trance Family – בית האפליפטינג טראנס בעברית: טופ 10 השבועי, שחרורים חדשים, אמנים מהעולם ומישראל, קלאסיקות, כתבות, מסיבות וסקרים. עיצוב כהה בגווני כחול לילה עם זריחה מעל העננים. Hebrew uplifting trance portal and weekly chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800&family=Outfit:wght@200;300;400;500;600;700;800&family=Exo+2:ital,wght@0,800;1,200;1,300;1,800&display=swap" rel="stylesheet">
 <style>
@@ -516,7 +516,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <footer>
- <div class="wrap"><span>© 2026 Trance Family Israel · The Home of Uplifting Trance</span><span data-i18n="f_rights">כל הזכויות שמורות</span></div>
+ <div class="wrap"><span>© 2026 Trance Family · The Home of Uplifting Trance</span><span data-i18n="f_rights">כל הזכויות שמורות</span></div>
 </footer>
 
 <style>
@@ -996,7 +996,7 @@ const route=()=>{
  if(a){
   const i=arts.indexOf(a),E=LANG==='en',x=AL(a);
   rd.innerHTML=`<div class="head"><div class="in"><button class="back" id="backBtn">${E?'← Back to articles':'→ חזרה לכתבות'}</button><div class="tg">${x.tg}</div><h1>${x.t}</h1><p class="lede">${x.l}</p><div class="by">${E?D_EN:D}</div></div></div><div class="in body">${x.b}<div class="nxt">${[arts[(i+1)%arts.length],arts[(i+2)%arts.length]].map(AL).map(o=>`<a href="#${o.id}"><small>${o.tg}</small>${o.t}</a>`).join('')}</div></div>`;
-  document.title=x.t+' · Trance Family Israel';
+  document.title=x.t+' · Trance Family';
   mn.hidden=true;rd.hidden=false;
   document.getElementById('backBtn').onclick=()=>{location.hash='articles'};
   const bb=document.getElementById('bpmbars');
@@ -1005,7 +1005,7 @@ const route=()=>{
   rd.hidden=true;mn.hidden=false;
   home.forEach(el=>el.hidden=pg!=='top');
   pages.forEach(id=>{document.getElementById(id).hidden=id!==pg});
-  document.title=pg==='top'?'Trance Family Israel':(links.find(l=>l.getAttribute('href')==='#'+pg)?.querySelector('span')?.textContent||document.getElementById(pg).querySelector('h2').textContent)+' · Trance Family Israel';
+  document.title=pg==='top'?'Trance Family':(links.find(l=>l.getAttribute('href')==='#'+pg)?.querySelector('span')?.textContent||document.getElementById(pg).querySelector('h2').textContent)+' · Trance Family';
  }
  const tp=()=>window.scrollTo({top:0,behavior:'instant'});tp();requestAnimationFrame(tp);setTimeout(tp,60);
  last=h;
