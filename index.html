@@ -456,8 +456,8 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(9
   <h2 data-i18n="p_pl">פלייליסט</h2>
   <p class="sub" data-i18n="s_pl">הפלייליסט הרשמי של Trance Family ב-Spotify</p>
   <div class="pl">
-   <div><h3>Trance Family – Uplifting Weekly</h3><p>כל טראקי הטופ 10 ועוד שחרורים נבחרים, במקום אחד. מתעדכן בכל שישי.</p></div>
-   <a class="btn g" href="https://open.spotify.com/" target="_blank" rel="noopener">האזינו ב-Spotify</a>
+   <div><h3>Trance Family – Uplifting Weekly</h3><p data-i18n="pl_desc">כל טראקי הטופ 10 ועוד שחרורים נבחרים, במקום אחד. מתעדכן בכל שישי.</p></div>
+   <a class="btn g" href="https://open.spotify.com/" target="_blank" rel="noopener" data-i18n="pl_btn">האזינו ב-Spotify</a>
   </div>
  </div>
 </section>
@@ -1030,7 +1030,7 @@ $('themeBtn').onclick=()=>setTheme(root.dataset.ui==='light'?'dark':'light',1);
 /* i18n */
 const EN={ns_home:'Home',ns_rel:'New',n_home:'Home',n_top10:'TOP 10',n_art:'Articles',n_par:'Parties',n_rel:'New Music',n_pl:'Playlist',n_ars:'Artists',n_cls:'Classics',
 tt0:'TOP 10',td0:'The hottest tracks of the week',tt1:'Articles',td1:'News, interviews and reviews from the scene',tt2:'Parties',td2:'Trance events in Israel and worldwide',tt3:'New Music',td3:'The hottest releases in trance',tt4:'Playlist',td4:'The official Trance Family playlist on Spotify',tt5:'Israeli Artists',td5:'Israeli club trance – past and present',tt6:'Classics',td6:"The scene's greatest tracks",tt7:'Polls',td7:'Vote and shape the scene',
-h_rel:'New Music',h_allrel:'All releases ›',h_ev:'Upcoming events',h_evmore:'More events coming soon.',h_allev:'All events ›',h_art:'Latest articles',h_pl:'Official playlist',h_poll:'Poll of the week',h_vote:'Vote ›',h_read:'Read more ›',
+h_rel:'New Music',h_allrel:'All releases ›',h_ev:'Upcoming events',h_evmore:'More events coming soon.',h_allev:'All events ›',h_art:'Latest articles',h_pl:'Official playlist',pl_desc:'All the Top 10 tracks plus selected new releases, in one place. Updated every Friday.',pl_btn:'Listen on Spotify',h_poll:'Poll of the week',h_vote:'Vote ›',h_read:'Read more ›',
 p_top10:'Weekly Top 10',s_top10:'The standout trance tracks right now · Updated weekly · Last update: 18.12.2026',p_rel:'New Releases',s_rel:"This week's latest releases",p_art:'Articles',s_art:'News, interviews and deep dives from the scene',p_par:'Parties',s_par:'Uplifting trance events in Israel and abroad',p_ars:'Artists',s_ars:'The big names – worldwide and from Israel',p_cls:'Classics',s_cls:"The scene's greatest tracks · Click a track to listen on Spotify",p_pl:'Playlist',s_pl:"Trance Family's official Spotify playlist",p_pol:'Polls',s_pol:'Vote and shape the scene',tab_w:'World artists',tab_i:'Israeli artists',f_rights:'All rights reserved'};
 const setLang=l=>{LANG=l;root.lang=l;root.dir=l==='en'?'ltr':'rtl';store.set('club-lang',l);$('langCode').textContent=l.toUpperCase();
  document.querySelectorAll('[data-i18n]').forEach(el=>{if(el.dataset.he===undefined)el.dataset.he=el.textContent;el.textContent=l==='en'?(EN[el.dataset.i18n]??el.dataset.he):el.dataset.he});
